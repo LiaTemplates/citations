@@ -2,7 +2,7 @@
 
 author:  Sebastian Zug; André Dietrich
 email:   LiaScript@web.de
-version: 0.0.5
+version: 0.0.6
 edit:    true
 comment: This is a simple plugin for embedding bibtex based references in LiaScript materials.
 
@@ -12,7 +12,8 @@ script: dist/index.js
 
 @onload
 // bibliographyLoad is defined in dist/index.js and is available immediately.
-// Call it here if you want to pre-load a global .bib file, e.g.:
+// Call it here if you want to pre-load a global .bib file and set the default style, e.g.:
+// window.citationStyle = "ieee"
 // window.bibliographyLoad("https://raw.githubusercontent.com/LiaTemplates/citations/main/bibtex.bib")
 @end
 
@@ -40,7 +41,67 @@ function cite() {
 
   send.lia("HTML:" + bib.format('citation', {
     format: 'html',
-    template: 'harvard1',
+    template: window.citationStyle || 'harvard1',
+    lang: 'en-US'
+  }))
+}
+
+cite()
+"LIA: wait"
+</script>
+@end
+
+@bibliography.global
+<script run-once modify="false">
+let globalBibRetries = 0
+function cite() {
+  if (!window.Cite) {
+    setTimeout(cite, 100)
+    return
+  }
+
+  if (!window.bibliography) {
+    if (++globalBibRetries < 50) {
+      setTimeout(cite, 100)
+      return
+    }
+    send.lia("No global bibliography defined")
+    return
+  }
+
+  send.lia("HTML:" + window.bibliography.format('bibliography', {
+    format: 'html',
+    template: window.citationStyle || 'harvard1',
+    lang: 'en-US'
+  }))
+}
+
+cite()
+"LIA: wait"
+</script>
+@end
+
+@bibliography.global.style
+<script run-once modify="false">
+let globalBibRetries = 0
+function cite() {
+  if (!window.Cite) {
+    setTimeout(cite, 100)
+    return
+  }
+
+  if (!window.bibliography) {
+    if (++globalBibRetries < 50) {
+      setTimeout(cite, 100)
+      return
+    }
+    send.lia("No global bibliography defined")
+    return
+  }
+
+  send.lia("HTML:" + window.bibliography.format('bibliography', {
+    format: 'html',
+    template: `@0`,
     lang: 'en-US'
   }))
 }
@@ -170,13 +231,13 @@ There are three ways to use this template. The easiest is the import statement. 
 - Import the latest version:
 
   ```text
-  import: https://raw.githubusercontent.com/LiaTemplates/citations/main/README.md
+  import: https://raw.githubusercontent.com/LiaTemplates/citations/refs/heads/main/README.md
   ```
 
   or a tagged version:
 
   ```text
-  import: https://raw.githubusercontent.com/LiaTemplates/citations/main/0.0.5/README.md
+  import: https://raw.githubusercontent.com/LiaTemplates/citations/refs/tags/0.0.6/README.md
   ```
 
 - Copy the macro definitions from this document's header into your own project
@@ -215,6 +276,8 @@ The same DOI rendered in each style:
 | `@bibliography.link(url)` | URL to a `.bib` file | Full bibliography from remote file |
 | `@bibliography.link.style(style)(url)` | style + URL to a `.bib` file | Full bibliography from remote file in chosen style |
 | `@ref(key)` | BibTeX key from the global bibliography | Short inline citation from pre-loaded `.bib` |
+| `@bibliography.global` | *(no argument)* | Full bibliography of all pre-loaded entries |
+| `@bibliography.global.style(style)` | style name | Full bibliography of all pre-loaded entries in chosen style |
 
 ## Usage examples
 
@@ -431,6 +494,7 @@ Use `@ref` when your course pre-loads a shared `.bib` file via `window.bibliogra
 
 ```javascript
 @onload
+window.citationStyle = "ieee"  // optional: sets the default style for @ref and @bibliography.global
 window.bibliographyLoad("https://raw.githubusercontent.com/LiaTemplates/citations/main/bibtex.bib")
 @end
 ```
@@ -444,3 +508,19 @@ window.bibliographyLoad("https://raw.githubusercontent.com/LiaTemplates/citation
 **Live example** (requires the global bibliography to be loaded):
 
 @ref(dietrich2019liascript)
+
+### `@bibliography.global` — render the entire pre-loaded bibliography
+
+Use `@bibliography.global` to render all entries from the globally pre-loaded `.bib` file at once. It uses the same `window.bibliography` set by `window.bibliographyLoad(url)` and respects `window.citationStyle` for the default style.
+
+**Usage:**
+
+```markdown
+@bibliography.global
+
+@bibliography.global.style(ieee)
+```
+
+**Live example** (requires the global bibliography to be loaded):
+
+@bibliography.global
