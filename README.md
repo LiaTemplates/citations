@@ -10,41 +10,38 @@ comment: This is a simple plugin for embedding bibtex based references in LiaScr
 script: dist/index.js
 
 @onload
-
-window.bibliographyLoad = (url) => {
-  fetch(url)
-  .then((response) => {
-    return response.text();
-  })
-  .then((content) => {
-    window.bibliography = new Cite(content)
-  })
-}
-
-//window.bibliographyLoad("https://raw.githubusercontent.com/LiaTemplates/citations/main/bibtex.bib")
+// bibliographyLoad is defined in dist/index.js and is available immediately.
+// Call it here if you want to pre-load a global .bib file, e.g.:
+// window.bibliographyLoad("https://raw.githubusercontent.com/LiaTemplates/citations/main/bibtex.bib")
 @end
 
 @ref
 <script run-once modify="false">
+let refRetries = 0
 function cite() {
   if (!window.Cite) {
     setTimeout(cite, 100)
     return
   }
 
-  if (window.bibliography) {
-    const bib = structuredClone(window.bibliography)
-    bib.format = window.bibliography.format
-    bib.data = bib.data.filter((e) => e.id == "@0")
-
-    send.lia("HTML:" + bib.format('citation', {
-      format: 'html',
-      template: 'harvard1',
-      lang: 'en-US'
-    }))
-  } else {
+  if (!window.bibliography) {
+    if (++refRetries < 50) {
+      setTimeout(cite, 100)
+      return
+    }
     send.lia("No global bibliography defined")
+    return
   }
+
+  const bib = structuredClone(window.bibliography)
+  bib.format = window.bibliography.format
+  bib.data = bib.data.filter((e) => e.id == "@0")
+
+  send.lia("HTML:" + bib.format('citation', {
+    format: 'html',
+    template: 'harvard1',
+    lang: 'en-US'
+  }))
 }
 
 cite()
