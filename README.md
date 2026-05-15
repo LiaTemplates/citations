@@ -2,7 +2,7 @@
 
 author:  Sebastian Zug; André Dietrich
 email:   LiaScript@web.de
-version: 0.0.3
+version: 0.0.4
 edit:    true
 comment: This is a simple plugin for embedding bibtex based references in LiaScript materials.
 
@@ -176,7 +176,7 @@ There are three ways to use this template. The easiest is the import statement. 
   or a tagged version:
 
   ```text
-  import: https://raw.githubusercontent.com/LiaTemplates/citations/main/0.0.3/README.md
+  import: https://raw.githubusercontent.com/LiaTemplates/citations/main/0.0.4/README.md
   ```
 
 - Copy the macro definitions from this document's header into your own project
