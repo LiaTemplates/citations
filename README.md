@@ -430,15 +430,17 @@ Use `@ref` when your course pre-loads a shared `.bib` file via `window.bibliogra
 **Setup** (in your course header's `@onload`):
 
 ```javascript
+@onload
 window.bibliographyLoad("https://raw.githubusercontent.com/LiaTemplates/citations/main/bibtex.bib")
+@end
 ```
 
 **Usage:**
 
 ```markdown
-@ref(johnson2019book)
+@ref(dietrich2019liascript)
 ```
 
 **Live example** (requires the global bibliography to be loaded):
 
-@ref(johnson2019book)
+@ref(dietrich2019liascript)
