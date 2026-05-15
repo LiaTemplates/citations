@@ -1,0 +1,33 @@
+{
+  "name": "citations",
+  "version": "1.0.0",
+  "description": "<!--",
+  "homepage": "https://github.com/LiaTemplates/citations#readme",
+  "bugs": {
+    "url": "https://github.com/LiaTemplates/citations/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LiaTemplates/citations.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "npx parcel build --no-optimize --no-scope-hoist src/index.ts"
+  },
+  "dependencies": {
+    "@citation-js/core": "^0.7.21",
+    "@citation-js/plugin-bibtex": "^0.7.21",
+    "@citation-js/plugin-csl": "^0.7.22",
+    "@citation-js/plugin-doi": "^0.7.21"
+  },
+  "devDependencies": {
+    "caniuse-lite": "^1.0.30001792",
+    "parcel": "^2.16.4",
+    "process": "^0.11.10"
+  },
+  "browserslist": [
+    "cover 95.0%"
+  ]
+}

@@ -7,10 +7,9 @@ version: 0.0.2
 
 comment: This is a simple plugin for embedding bibtex based references in LiaScript materials.
 
-script: https://cdnjs.cloudflare.com/ajax/libs/citation-js/0.7.15/citation.min.js
+script: dist/index.js
 
 @onload
-window.Cite = require('citation-js')
 
 window.bibliographyLoad = (url) => {
   fetch(url)
