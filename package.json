@@ -1,7 +1,7 @@
 {
   "name": "citations",
   "version": "1.0.0",
-  "description": "<!--",
+  "description": "LiaScript template for BibTeX/DOI citations and bibliographies in any CSL style",
   "homepage": "https://github.com/LiaTemplates/citations#readme",
   "bugs": {
     "url": "https://github.com/LiaTemplates/citations/issues"
@@ -17,13 +17,13 @@
     "build": "npx parcel build --no-optimize --no-scope-hoist src/index.ts"
   },
   "dependencies": {
-    "@citation-js/core": "^0.7.21",
-    "@citation-js/plugin-bibtex": "^0.7.21",
-    "@citation-js/plugin-csl": "^0.7.22",
-    "@citation-js/plugin-doi": "^0.7.21"
+    "@citation-js/core": "^0.9.0",
+    "@citation-js/plugin-bibtex": "^0.9.0",
+    "@citation-js/plugin-csl": "^0.9.0",
+    "@citation-js/plugin-doi": "^0.9.0"
   },
   "devDependencies": {
-    "caniuse-lite": "^1.0.30001792",
+    "caniuse-lite": "^1.0.30001834",
     "parcel": "^2.16.4",
     "process": "^0.11.10"
   },
